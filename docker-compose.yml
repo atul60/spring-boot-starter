@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  db:
+    container_name: postgres-spring-boot
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changemeinprod!
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5452:5432"
+    networks:
+      - spring
+    restart: unless-stopped
+
+networks:
+  spring:
+    driver: bridge
+
+volumes:
+  db_data:
